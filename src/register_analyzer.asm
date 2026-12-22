@@ -1,24 +1,28 @@
-%include "io64.inc"
+    ; Part 1A - Register Relationships
 
-section .data
-    value_a     dq 100
-    value_b     dq 250
-    value_c     dq 500
-    byte_data   db 0x3A
-    word_data   dw 0x1234
+    ; RAX register family
+    mov rax, 0x123456789ABCDEF0
+    mov al, 0x55
+    mov ax, 0x1122
+    mov eax, 0xAABBCCDD
 
-section .text
-global main
+    ; RBX register family
+    mov rbx, 0x123456789ABCDEF0
+    mov bl, 0x55
+    mov bh, 0x66
+    mov bx, 0x1122
+    mov ebx, 0xAABBCCDD
 
-main:
-    mov rbp, rsp
+    ; RCX register family
+    mov rcx, 0x123456789ABCDEF0
+    mov cl, 0x55
+    mov ch, 0x66
+    mov cx, 0x1122
+    mov ecx, 0xAABBCCDD
 
-    ; Part 1A - Register Assignment
-    mov rax, [value_a]
-    mov rbx, [value_b]
-    mov rcx, [value_c]
-    mov al, [byte_data]
-    mov dx, [word_data]
-
-    xor eax, eax
-    ret
+    ; RDX register family
+    mov rdx, 0x123456789ABCDEF0
+    mov dl, 0x55
+    mov dh, 0x66
+    mov dx, 0x1122
+    mov edx, 0xAABBCCDD
