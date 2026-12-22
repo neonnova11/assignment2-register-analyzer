@@ -1,3 +1,38 @@
+%include "io64.inc"
+
+section .data
+    value_a     dq 100
+    value_b     dq 250
+    value_c     dq 500
+    byte_data   db 0x3A
+    word_data   dw 0x1234
+    numbers     dq 10, 20, 30, 40, 50
+
+section .bss
+
+    direct_result       resq 1
+    indirect_result     resq 1
+    indexed_result      resq 1
+    second_element      resq 1
+    third_element       resq 1
+    fifth_element       resq 1    
+
+    zero_result         resq 1
+    borrow_result       resw 1
+    overflow_result     resb 1
+
+section .text
+global main
+
+main:
+    mov rbp, rsp
+
+    ; Part 1A - Register Assignment
+    mov rax, [value_a]
+    mov rbx, [value_b]
+    mov rcx, [value_c]
+    mov al, [byte_data]
+    mov dx, [word_data]
     ; Part 1A - Register Relationships
 
     ; RAX register family
@@ -26,3 +61,61 @@
     mov dh, 0x66
     mov dx, 0x1122
     mov edx, 0xAABBCCDD
+    ; Part 2A - Register and Immediate Addressing
+
+    mov rax, rbx
+    mov rcx, 100
+    mov rdx, 0x1234
+
+    ; Part 2B - Direct Memory Addressing
+
+    mov rax, [numbers]
+    mov [direct_result], rax
+
+    ; Register Indirect Addressing
+
+    lea rbx, [rel numbers]
+    mov rax, [rbx]
+    mov [indirect_result], rax
+
+    ; Based-Indexed Addressing
+
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [indexed_result], rax
+
+    ; Displacement and Indexed Addressing
+
+    ; Second element
+    mov rax, [rbx + 8]
+    mov [second_element], rax
+
+    ; Third element
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8]
+    mov [third_element], rax
+
+    ; Fifth element
+    mov rcx, 3
+    mov rax, [rbx + rcx*8 + 8]
+    mov [fifth_element], rax
+    ; Part 3A - Zero Flag (ZF)
+
+    mov rax, 25
+    sub rax, 25
+    mov [zero_result], rax
+
+    ; Part 3B and 3C - Carry Flag and Sign Flag
+
+    mov ax, 3
+    sub ax, 5
+    mov [borrow_result], ax
+
+    ; Part 3D - Overflow Flag (OF)
+
+    mov al, 127
+    add al, 1
+    mov [overflow_result], al
+
+    xor eax, eax
+    ret
